@@ -49,4 +49,19 @@ orgs.newOrg('technology.scintx', 'eclipse-scintx') {
   _repositories+:: [
     orgs.newRepo('.github')
   ],
+} + {
+  _repositories+:: [
+    orgs.newRepo('scintx-sdk-python') {
+      description: "Python SDK for Eclipse SCINTX",
+      visibility: "public",
+    },
+    orgs.newRepo('scintx-sdk-typescript') {
+      description: "TypeScript SDK for Eclipse SCINTX",
+      visibility: "public",
+    },
+    orgs.newRepo('scintx-sdk-java') {
+      description: "Java SDK for Eclipse SCINTX",
+      visibility: "public",
+    },
+  ],
 }
