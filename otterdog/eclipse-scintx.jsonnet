@@ -22,8 +22,6 @@ orgs.newOrg('technology.scintx', 'eclipse-scintx') {
       allow_update_branch: false,
       dependabot_security_updates_enabled: true,
       private_vulnerability_reporting_enabled: true,
-      secret_scanning: "disabled",
-      secret_scanning_push_protection: "disabled",
       web_commit_signoff_required: false,
       workflows+: {
         default_workflow_permissions: "write",
@@ -53,15 +51,105 @@ orgs.newOrg('technology.scintx', 'eclipse-scintx') {
   _repositories+:: [
     orgs.newRepo('scintx-sdk-python') {
       description: "Python SDK for Eclipse SCINTX",
-      visibility: "public",
+      allow_merge_commit: true,
+      allow_update_branch: false,
+      dependabot_security_updates_enabled: true,
+      private_vulnerability_reporting_enabled: true,
+      web_commit_signoff_required: false,
+      workflows+: {
+        default_workflow_permissions: "write",
+      },
+      rulesets: [
+        orgs.newRepoRuleset('default') {
+          allows_creations: true,
+          include_refs+: [
+            "~DEFAULT_BRANCH"
+          ],
+          required_status_checks: null,
+          requires_commit_signatures: true,
+          required_pull_request+: {
+            required_approving_review_count: 1,
+            requires_code_owner_review: true,
+          },
+        },
+      ],
     },
     orgs.newRepo('scintx-sdk-typescript') {
       description: "TypeScript SDK for Eclipse SCINTX",
-      visibility: "public",
+      allow_merge_commit: true,
+      allow_update_branch: false,
+      dependabot_security_updates_enabled: true,
+      private_vulnerability_reporting_enabled: true,
+      web_commit_signoff_required: false,
+      workflows+: {
+        default_workflow_permissions: "write",
+      },
+      rulesets: [
+        orgs.newRepoRuleset('default') {
+          allows_creations: true,
+          include_refs+: [
+            "~DEFAULT_BRANCH"
+          ],
+          required_status_checks: null,
+          requires_commit_signatures: true,
+          required_pull_request+: {
+            required_approving_review_count: 1,
+            requires_code_owner_review: true,
+          },
+        },
+      ],
     },
     orgs.newRepo('scintx-sdk-java') {
       description: "Java SDK for Eclipse SCINTX",
-      visibility: "public",
+      allow_merge_commit: true,
+      allow_update_branch: false,
+      dependabot_security_updates_enabled: true,
+      private_vulnerability_reporting_enabled: true,
+      web_commit_signoff_required: false,
+      workflows+: {
+        default_workflow_permissions: "write",
+      },
+      rulesets: [
+        orgs.newRepoRuleset('default') {
+          allows_creations: true,
+          include_refs+: [
+            "~DEFAULT_BRANCH"
+          ],
+          required_status_checks: null,
+          requires_commit_signatures: true,
+          required_pull_request+: {
+            required_approving_review_count: 1,
+            requires_code_owner_review: true,
+          },
+        },
+      ],
+    },
+    orgs.newRepo('scintx-sdk-demo') {
+      description: "Demo application for the Eclipse SCINTX SDKs",
+      allow_merge_commit: true,
+      allow_update_branch: false,
+      dependabot_security_updates_enabled: true,
+      private_vulnerability_reporting_enabled: true,
+      secret_scanning: "disabled",
+      secret_scanning_push_protection: "disabled",
+      web_commit_signoff_required: false,
+      workflows+: {
+        default_workflow_permissions: "write",
+      },
+      rulesets: [
+        orgs.newRepoRuleset('default') {
+          allows_creations: true,
+          include_refs+: [
+            "~DEFAULT_BRANCH"
+          ],
+          required_status_checks: null,
+          requires_commit_signatures: true,
+          required_pull_request+: {
+            required_approving_review_count: 1,
+            requires_code_owner_review: true,
+          },
+        },
+      ],
     },
   ],
 }
